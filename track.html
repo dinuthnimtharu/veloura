@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Tracking — VELOURA</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#FAF8F5] text-[#141413] antialiased">
+
+  <div class="bg-[#C5A059] text-white text-[11px] uppercase tracking-[0.25em] text-center py-2.5 px-4 font-medium">
+    ✦ Free Islandwide Delivery on Orders Over LKR 15,000 Use Code: VELOURA2026 ✦
+  </div>
+
+  <header class="sticky top-0 left-0 right-0 z-50 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-black/10 py-4 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="font-serif text-2xl md:text-3xl tracking-[0.25em] font-semibold">VELOURA</a>
+      <a href="index.html" class="text-xs uppercase tracking-widest hover:text-[#C5A059]">Back to Home</a>
+    </div>
+  </header>
+
+  <section class="py-20 px-6 md:px-12 max-w-2xl mx-auto text-center">
+    <p class="text-xs uppercase tracking-[0.3em] text-[#C5A059] mb-3">Live Status</p>
+    <h1 class="font-serif text-4xl mb-6">Track Your Order</h1>
+    <p class="text-xs text-gray-600 mb-8">Enter your Tracking ID or Order Reference Number below to check delivery progress.</p>
+    
+    <div class="flex gap-3 mb-10">
+      <input type="text" id="tracking-input" placeholder="e.g. VEL-8492" class="flex-1 border border-gray-300 p-3 text-xs uppercase tracking-wider bg-transparent focus:outline-none focus:border-black" />
+      <button onclick="checkOrderStatus()" class="px-6 py-3 bg-[#141413] text-white text-xs uppercase tracking-widest hover:bg-[#C5A059] transition">Track</button>
+    </div>
+
+    <div id="tracking-result" class="hidden bg-white p-8 border border-gray-200 text-left shadow-sm">
+      <h3 class="font-serif text-xl mb-4">Order Status: <span id="status-text" class="text-[#C5A059]">Dispatched</span></h3>
+      <div class="space-y-3 text-xs text-gray-600">
+        <p>✓ Order Confirmed (Processing at Colombo Atelier)</p>
+        <p id="step-dispatched">✓ Handcrafted & Dispatched via Courier</p>
+        <p id="step-delivered" class="text-gray-400">○ Out for Delivery / Delivered</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function checkOrderStatus() {
+      const val = document.getElementById('tracking-input').value.trim();
+      if(!val) { alert('Please enter a valid Tracking ID.'); return; }
+      document.getElementById('tracking-result').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
