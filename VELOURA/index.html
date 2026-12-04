@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOURA — Contemporary Luxury Apparel</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#FAF8F5] text-[#141413] antialiased selection:bg-[#C5A059] selection:text-white">
+
+  <!-- Top Promo Banner -->
+  <div class="bg-[#C5A059] text-white text-[11px] uppercase tracking-[0.25em] text-center py-2.5 px-4 font-medium relative z-50">
+    ✦ Free Islandwide Delivery on Orders Over LKR 15,000 • Code: VELOURA2026 ✦
+  </div>
+
+  <!-- Navigation Header -->
+  <header id="navbar" class="sticky top-0 left-0 right-0 z-40 transition-all duration-500 py-4 px-6 md:px-12 bg-[#141413] text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <button onclick="toggleMobileMenu()" class="md:hidden text-current focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="font-serif text-2xl md:text-3xl tracking-[0.25em] font-semibold">VELOURA</a>
+
+      <nav class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-[0.2em] font-medium">
+        <a href="index.html" class="border-b border-[#C5A059] pb-1">Home</a>
+        <a href="shop.html" class="hover:text-[#C5A059] transition-colors">Shop</a>
+        <a href="about.html" class="hover:text-[#C5A059] transition-colors">About</a>
+        <a href="contact.html" class="hover:text-[#C5A059] transition-colors">Contact</a>
+        <a href="track.html" class="hover:text-[#C5A059] transition-colors">Track Order</a>
+        <a href="account.html" class="hover:text-[#C5A059] transition-colors">Account</a>
+      </nav>
+
+      <div class="flex items-center space-x-4">
+        <!-- Currency Selector -->
+        <select id="currency-select" onchange="changeCurrency()" class="bg-transparent text-xs uppercase tracking-widest text-[#C5A059] border border-white/20 px-2 py-1 focus:outline-none">
+          <option value="LKR" class="bg-[#141413]">LKR (Rs)</option>
+          <option value="USD" class="bg-[#141413]">USD ($)</option>
+        </select>
+
+        <button onclick="toggleWishlist()" class="relative flex items-center space-x-1 text-xs uppercase tracking-[0.15em] hover:text-[#C5A059] transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span id="wishlist-count" class="bg-white/20 text-current text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-semibold">0</span>
+        </button>
+
+        <button onclick="toggleBag()" class="relative flex items-center space-x-1.5 text-xs uppercase tracking-[0.15em] hover:text-[#C5A059] transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="bag-count" class="bg-[#C5A059] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs">
+    <div class="absolute left-0 top-0 bottom-0 w-4/5 max-w-xs bg-[#141413] text-white p-8 flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center mb-10">
+          <span class="font-serif text-xl tracking-widest">VELOURA</span>
+          <button onclick="toggleMobileMenu()" class="text-2xl">&times;</button>
+        </div>
+        <nav class="flex flex-col space-y-6 text-sm uppercase tracking-widest">
+          <a href="index.html" class="hover:text-[#C5A059]">Home</a>
+          <a href="shop.html" class="hover:text-[#C5A059]">Shop Collection</a>
+          <a href="about.html" class="hover:text-[#C5A059]">Our Story</a>
+          <a href="contact.html" class="hover:text-[#C5A059]">Contact Us</a>
+          <a href="track.html" class="hover:text-[#C5A059]">Track Order</a>
+          <a href="account.html" class="hover:text-[#C5A059]">Account</a>
+        </nav>
+      </div>
+      <p class="text-xs text-gray-500 uppercase tracking-widest">&copy; 2026 VELOURA</p>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative h-[85vh] min-h-[550px] flex items-center overflow-hidden bg-[#141413]">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=80" alt="VELOURA Editorial" class="w-full h-full object-cover opacity-60" />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+    </div>
+    <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full text-white py-12">
+      <div class="max-w-2xl">
+        <p class="text-xs uppercase tracking-[0.35em] text-[#C5A059] mb-4">Autumn / Winter Collection</p>
+        <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl leading-[1.05] font-normal mb-6">
+          Elegance in <br/><span class="italic font-light text-[#E5D3B3]">Every Thread.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-gray-300 font-light max-w-md leading-relaxed mb-8">
+          Discover timeless silhouettes crafted from sustainable luxury fabrics, designed for effortless everyday sophistication.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="shop.html" class="px-8 py-4 bg-[#C5A059] text-white text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#b08d49] transition-all">
+            Explore Shop
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section id="featured" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14">
+      <div>
+        <span class="text-xs uppercase tracking-[0.25em] text-[#C5A059] block mb-2">Curated Selection</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-normal">Trending Now</h2>
+      </div>
+      <div class="flex space-x-3 mt-6 md:mt-0">
+        <button onclick="filterProducts('all')" class="filter-btn active px-4 py-2 text-xs uppercase tracking-widest border border-[#141413] bg-[#141413] text-white transition">All</button>
+        <button onclick="filterProducts('women')" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest border border-gray-300 hover:border-[#141413] transition">Women</button>
+        <button onclick="filterProducts('men')" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest border border-gray-300 hover:border-[#141413] transition">Men</button>
+      </div>
+    </div>
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+  </section>
+
+  <!-- Recently Viewed Products Section -->
+  <section class="py-16 px-6 md:px-12 max-w-7xl mx-auto border-t border-gray-200">
+    <h3 class="font-serif text-2xl md:text-3xl mb-8 text-center">Recently Viewed</h3>
+    <div id="recently-viewed-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/94771234567?text=Hello%20VELOURA!%20I%20have%20an%20inquiry." target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition duration-300 flex items-center justify-center">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-current" viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+  </a>
+
+  <!-- Footer -->
+  <footer class="bg-[#141413] text-white py-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-white/10 pb-12">
+      <div class="md:col-span-2">
+        <h3 class="font-serif text-2xl tracking-[0.25em] mb-4">VELOURA</h3>
+        <p class="text-sm text-gray-400 max-w-sm leading-relaxed">Modern luxury clothing crafted with intention. Timeless designs made for comfort and confidence.</p>
+      </div>
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.2em] text-[#C5A059] mb-4">Navigation</h4>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+          <li><a href="shop.html" class="hover:text-white transition">Shop Collection</a></li>
+          <li><a href="about.html" class="hover:text-white transition">Our Story</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+          <li><a href="track.html" class="hover:text-white transition">Track Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.2em] text-[#C5A059] mb-4">Customer Care</h4>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li>Colombo, Sri Lanka</li>
+          <li>support@veloura.lk</li>
+          <li>+94 77 123 4567</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Newsletter Popup Modal -->
+  <div id="newsletter-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeNewsletter()" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
+    <div class="relative bg-white w-full max-w-lg p-8 md:p-12 shadow-2xl z-10 text-center">
+      <button onclick="closeNewsletter()" class="absolute top-4 right-4 text-gray-400 hover:text-black text-2xl">&times;</button>
+      <p class="text-xs uppercase tracking-[0.3em] text-[#C5A059] mb-2">Exclusive Privileges</p>
+      <h3 class="font-serif text-3xl mb-3">Enjoy 10% Off</h3>
+      <p class="text-xs text-gray-600 mb-6 font-light">Subscribe to the VELOURA journal to receive private invitations and 10% off your first acquisition.</p>
+      <form onsubmit="event.preventDefault(); alert('Thank you! Your 10% discount code is: VELOURA10'); closeNewsletter();" class="space-y-4">
+        <input type="email" placeholder="Enter your email address" required class="w-full border border-gray-300 p-3 text-xs uppercase tracking-wider focus:outline-none focus:border-black text-center bg-transparent" />
+        <button type="submit" class="w-full py-4 bg-[#141413] text-white text-xs uppercase tracking-[0.2em] hover:bg-[#C5A059] transition">
+          Claim Your Code
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick-View Modal -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeQuickView()" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white w-full max-w-2xl p-6 md:p-10 shadow-2xl z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 text-gray-400 hover:text-black text-2xl">&times;</button>
+      <div class="aspect-[3/4] bg-gray-100 overflow-hidden">
+        <img id="qv-img" src="" class="w-full h-full object-cover" />
+      </div>
+      <div>
+        <p id="qv-category" class="text-[11px] uppercase tracking-widest text-gray-400 mb-1"></p>
+        <h3 id="qv-name" class="font-serif text-2xl mb-2"></h3>
+        <p id="qv-price" class="text-base font-medium text-gray-800 mb-4"></p>
+        
+        <div class="mb-4">
+          <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Select Size</label>
+          <div id="qv-sizes" class="flex gap-2">
+            <button onclick="selectSize('S', this)" class="size-btn px-4 py-2 text-xs border border-gray-300 hover:border-black">S</button>
+            <button onclick="selectSize('M', this)" class="size-btn px-4 py-2 text-xs border border-gray-300 hover:border-black">M</button>
+            <button onclick="selectSize('L', this)" class="size-btn px-4 py-2 text-xs border border-gray-300 hover:border-black">L</button>
+            <button onclick="selectSize('XL', this)" class="size-btn px-4 py-2 text-xs border border-gray-300 hover:border-black">XL</button>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Select Color</label>
+          <div id="qv-colors" class="flex gap-3">
+            <button onclick="selectColor('Beige', this)" class="color-btn w-7 h-7 rounded-full bg-[#E5D3B3] border-2 border-transparent focus:border-black"></button>
+            <button onclick="selectColor('Black', this)" class="color-btn w-7 h-7 rounded-full bg-[#141413] border-2 border-transparent focus:border-black"></button>
+            <button onclick="selectColor('Olive', this)" class="color-btn w-7 h-7 rounded-full bg-[#556B2F] border-2 border-transparent focus:border-black"></button>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <button onclick="confirmQuickViewBag()" class="flex-1 py-4 bg-[#141413] text-white text-xs uppercase tracking-[0.2em] hover:bg-[#C5A059] transition">
+            Add to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div id="bag-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleBag()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#FAF8F5] shadow-2xl flex flex-col justify-between p-6 z-10">
+      <div>
+        <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+          <h3 class="font-serif text-2xl">Your Shopping Bag</h3>
+          <button onclick="toggleBag()" class="text-gray-500 hover:text-black text-xl">&times;</button>
+        </div>
+        <div id="bag-items" class="mt-6 space-y-4 max-h-[50vh] overflow-y-auto"></div>
+      </div>
+      <div class="border-t border-gray-200 pt-4">
+        <!-- Promo Code Box -->
+        <div class="mb-4">
+          <div class="flex gap-2">
+            <input type="text" id="promo-input" placeholder="Promo Code" class="flex-1 border border-gray-300 px-3 py-2 text-xs uppercase bg-transparent focus:outline-none" />
+            <button onclick="applyPromoCode()" class="px-4 py-2 bg-black text-white text-xs uppercase tracking-widest">Apply</button>
+          </div>
+          <p id="promo-msg" class="text-[10px] text-green-600 mt-1 hidden">Discount applied successfully!</p>
+        </div>
+
+        <div class="flex justify-between text-sm font-medium mb-4">
+          <span>Subtotal</span>
+          <span id="bag-subtotal">LKR 0</span>
+        </div>
+        <button onclick="checkoutWhatsApp()" class="w-full py-3.5 bg-[#141413] text-white text-xs uppercase tracking-[0.2em] hover:bg-[#C5A059] transition">
+          Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlist-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleWishlist()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#FAF8F5] shadow-2xl flex flex-col justify-between p-6 z-10">
+      <div>
+        <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+          <h3 class="font-serif text-2xl">Your Wishlist ❤️</h3>
+          <button onclick="toggleWishlist()" class="text-gray-500 hover:text-black text-xl">&times;</button>
+        </div>
+        <div id="wishlist-items" class="mt-6 space-y-4 max-h-[65vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Collection — VELOURA</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#FAF8F5] text-[#141413] antialiased">
+
+  <div class="bg-[#C5A059] text-white text-[11px] uppercase tracking-[0.25em] text-center py-2.5 px-4 font-medium">
+    ✦ Free Islandwide Delivery on Orders Over LKR 15,000 Use Code: VELOURA2026 ✦
+  </div>
+
+  <header class="sticky top-0 left-0 right-0 z-50 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-black/10 py-4 px-6 md:px-12 text-[#141413]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="font-serif text-2xl md:text-3xl tracking-[0.25em] font-semibold">VELOURA</a>
+      <nav class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-[0.2em] font-medium">
+        <a href="index.html" class="hover:text-[#C5A059] transition-colors">Home</a>
+        <a href="shop.html" class="border-b border-[#C5A059] pb-1">Shop</a>
+        <a href="about.html" class="hover:text-[#C5A059] transition-colors">About</a>
+        <a href="contact.html" class="hover:text-[#C5A059] transition-colors">Contact</a>
+        <a href="track.html" class="hover:text-[#C5A059] transition-colors">Track Order</a>
+        <a href="account.html" class="hover:text-[#C5A059] transition-colors">Account</a>
+      </nav>
+
+      <div class="flex items-center space-x-4">
+        <select id="currency-select" onchange="changeCurrency()" class="bg-transparent text-xs uppercase tracking-widest text-[#C5A059] border border-black/20 px-2 py-1 focus:outline-none">
+          <option value="LKR">LKR (Rs)</option>
+          <option value="USD">USD ($)</option>
+        </select>
+        <button onclick="toggleWishlist()" class="relative flex items-center space-x-1 text-xs uppercase tracking-[0.15em] hover:text-[#C5A059]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span id="wishlist-count" class="bg-black/10 text-current text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-semibold">0</span>
+        </button>
+        <button onclick="toggleBag()" class="relative flex items-center space-x-2 text-xs uppercase tracking-[0.15em] hover:text-[#C5A059]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="bag-count" class="bg-[#C5A059] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="bg-[#141413] text-white py-16 px-6 md:px-12 text-center">
+    <p class="text-xs uppercase tracking-[0.3em] text-[#C5A059] mb-3">Season 2026</p>
+    <h1 class="font-serif text-4xl md:text-6xl font-normal">The Complete Collection</h1>
+  </section>
+
+  <!-- Filter, Search & Sort Bar -->
+  <section class="max-w-7xl mx-auto px-6 md:px-12 py-12">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6 border-b border-gray-200 pb-6 mb-6">
+      <div class="flex flex-wrap gap-2 w-full md:w-auto">
+        <button onclick="filterShop('all', this)" class="shop-filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-[#141413] text-white border border-[#141413]">All</button>
+        <button onclick="filterShop('women', this)" class="shop-filter-btn px-4 py-2 text-xs uppercase tracking-widest border border-gray-300 hover:border-[#141413]">Women</button>
+        <button onclick="filterShop('men', this)" class="shop-filter-btn px-4 py-2 text-xs uppercase tracking-widest border border-gray-300 hover:border-[#141413]">Men</button>
+        <button onclick="filterShop('essentials', this)" class="shop-filter-btn px-4 py-2 text-xs uppercase tracking-widest border border-gray-300 hover:border-[#141413]">Essentials</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+        <input type="text" id="search-input" oninput="searchShop()" placeholder="Search apparel..." class="border border-gray-300 px-4 py-2 text-xs uppercase tracking-wider bg-transparent focus:outline-none focus:border-[#141413] w-full sm:w-60" />
+        <select id="sort-select" onchange="sortShop()" class="bg-transparent border border-gray-300 px-4 py-2 text-xs uppercase tracking-wider focus:outline-none focus:border-[#141413]">
+          <option value="default">Sort By: Featured</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Advanced Size Filter Bar -->
+    <div class="flex flex-wrap gap-3 mb-10 items-center text-xs uppercase tracking-wider">
+      <span class="text-gray-500 font-semibold">Filter By Size:</span>
+      <button onclick="filterBySize('S')" class="size-filter-btn px-3 py-1 border border-gray-300 hover:border-black">S</button>
+      <button onclick="filterBySize('M')" class="size-filter-btn px-3 py-1 border border-gray-300 hover:border-black">M</button>
+      <button onclick="filterBySize('L')" class="size-filter-btn px-3 py-1 border border-gray-300 hover:border-black">L</button>
+      <button onclick="filterBySize('XL')" class="size-filter-btn px-3 py-1 border border-gray-300 hover:border-black">XL</button>
+      <button onclick="filterBySize('all')" class="px-3 py-1 bg-gray-200 text-black">Reset Size</button>
+    </div>
+
+    <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+  </section>
+
+  <!-- Shopping Bag Drawer -->
+  <div id="bag-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleBag()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#FAF8F5] shadow-2xl flex flex-col justify-between p-6 z-10">
+      <div>
+        <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+          <h3 class="font-serif text-2xl">Your Shopping Bag</h3>
+          <button onclick="toggleBag()" class="text-gray-500 hover:text-black text-xl">&times;</button>
+        </div>
+        <div id="bag-items" class="mt-6 space-y-4 max-h-[50vh] overflow-y-auto"></div>
+      </div>
+      <div class="border-t border-gray-200 pt-4">
+        <div class="mb-4">
+          <div class="flex gap-2">
+            <input type="text" id="promo-input" placeholder="Promo Code" class="flex-1 border border-gray-300 px-3 py-2 text-xs uppercase bg-transparent focus:outline-none" />
+            <button onclick="applyPromoCode()" class="px-4 py-2 bg-black text-white text-xs uppercase tracking-widest">Apply</button>
+          </div>
+          <p id="promo-msg" class="text-[10px] text-green-600 mt-1 hidden">Discount applied successfully!</p>
+        </div>
+        <div class="flex justify-between text-sm font-medium mb-4">
+          <span>Subtotal</span>
+          <span id="bag-subtotal">LKR 0</span>
+        </div>
+        <button onclick="checkoutWhatsApp()" class="w-full py-3.5 bg-[#141413] text-white text-xs uppercase tracking-[0.2em] hover:bg-[#C5A059] transition">
+          Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
